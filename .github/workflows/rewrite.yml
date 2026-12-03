@@ -43,7 +43,7 @@ jobs:
         run: |
           cd nxdumptool/libs/libnxtc
           git fetch origin main
-          git checkout origin/main
+          git reset --hard origin/main
 
       - name: Build nxdumptool-rewrite PoC binary
         working-directory: nxdumptool
