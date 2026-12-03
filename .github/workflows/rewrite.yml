@@ -34,7 +34,7 @@ jobs:
           echo "nxdt_commit=${GITHUB_SHA::7}" >> $GITHUB_ENV
 
       - name: Clone nxdumptool repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: nxdumptool
           submodules: recursive
@@ -49,7 +49,7 @@ jobs:
 
       - name: Clone libnx repository
         if: ${{ steps.build.outcome == 'failure' }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: switchbrew/libnx
           path: libnx
@@ -69,35 +69,35 @@ jobs:
           make -j8
 
       - name: Upload nxdumptool-rewrite PoC NRO artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nxdt_rw_poc-${{ env.nxdt_commit }}.nro
           path: nxdumptool/code_templates/tmp/nxdt_rw_poc.nro
           if-no-files-found: error
 
       - name: Upload nxdumptool-rewrite PoC ELF artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nxdt_rw_poc-${{ env.nxdt_commit }}.elf
           path: nxdumptool/code_templates/tmp/nxdt_rw_poc.elf
           if-no-files-found: error
 
       - name: Upload nxdumptool-rewrite UI NRO artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nxdumptool-rewrite-${{ env.nxdt_commit }}-WIP_UI.nro
           path: nxdumptool/nxdumptool.nro
           if-no-files-found: error
 
       - name: Upload nxdumptool-rewrite UI ELF artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nxdumptool-rewrite-${{ env.nxdt_commit }}-WIP_UI.elf
           path: nxdumptool/nxdumptool.elf
           if-no-files-found: error
 
       - name: Upload nxdumptool-rewrite PoC artifacts to pre-release
-        uses: ncipollo/release-action@v1
+        uses: ncipollo/release-action@v1.21.0
         with:
           # Only update attachments on "rewrite-prerelease" tag.
           prerelease: True
