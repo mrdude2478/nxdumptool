@@ -39,6 +39,12 @@ jobs:
           path: nxdumptool
           submodules: recursive
 
+      - name: Update libnxtc submodule to latest main
+        run: |
+          cd nxdumptool/libs/libnxtc
+          git fetch origin main
+          git checkout origin/main
+
       - name: Build nxdumptool-rewrite PoC binary
         working-directory: nxdumptool
         run: |
