@@ -25,10 +25,10 @@ jobs:
          echo "nxdt_commit=$("${{ github.sha }}".SubString(0, 7))" >> $env:GITHUB_ENV
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: 3.12
             # 3.12.5 was released on 2024-08-06.
@@ -38,14 +38,14 @@ jobs:
         run: .\host\windows_make_standalone.bat
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nxdt_host-${{ env.nxdt_commit }}.7z
           path: host/nxdt_host.7z
           if-no-files-found: error
 
       - name: Upload nxdumptool-rewrite PoC artifacts to pre-release
-        uses: ncipollo/release-action@v1
+        uses: ncipollo/release-action@v1.21.0
         with:
           # Only update attachments on "rewrite-prerelease" tag.
           prerelease: True
