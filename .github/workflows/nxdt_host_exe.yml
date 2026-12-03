@@ -45,7 +45,7 @@ jobs:
           if-no-files-found: error
 
       - name: Upload nxdumptool-rewrite PoC artifacts to pre-release
-        uses: ncipollo/release-action@v1.21.0
+        uses: ncipollo/release-action@v1
         with:
           # Only update attachments on "rewrite-prerelease" tag.
           prerelease: True
